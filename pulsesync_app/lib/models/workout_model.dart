@@ -4,11 +4,13 @@ class ExerciseItem {
   final String name;
   final int sets;
   final int reps;
+  final bool isCompleted;
 
   ExerciseItem({
     required this.name,
     this.sets = 3,
     this.reps = 10,
+    this.isCompleted = false,
   });
 
   factory ExerciseItem.fromJson(Map<String, dynamic> json) {
@@ -16,6 +18,7 @@ class ExerciseItem {
       name: json['name'] ?? '',
       sets: (json['sets'] as num?)?.toInt() ?? 3,
       reps: (json['reps'] as num?)?.toInt() ?? 10,
+      isCompleted: json['isCompleted'] == true,
     );
   }
 
@@ -24,22 +27,31 @@ class ExerciseItem {
       'name': name,
       'sets': sets,
       'reps': reps,
+      'isCompleted': isCompleted,
     };
+  }
+  ExerciseItem copyWith({bool? isCompleted}) {
+    return ExerciseItem(
+      name: name,
+      sets: sets,
+      reps: reps,
+      isCompleted: isCompleted ?? this.isCompleted,
+    );
   }
 }
 
 class WorkoutModel {
   final String clientId;
   final String title;
-  final String category; // strength/cardio/flexibility/HIIT/recovery
+  final String category; // strength / cardio / flexibility / HIIT / recovery
   final int durationMinutes;
   final int caloriesBurned;
-  final String intensity; // low/moderate/high
+  final String intensity; // low / moderate / high
   final List<ExerciseItem> exercises;
   final String notes;
   final DateTime performedAt;
   final DateTime updatedAt;
-  final String syncStatus; // synced/pending_create/pending_update
+  final String syncStatus; // synced / pending_create / pending_update
 
   WorkoutModel({
     required this.clientId,

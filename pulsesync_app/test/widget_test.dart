@@ -8,23 +8,42 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:pulsesync_app/main.dart';
+import 'package:pulsesync_app/models/recovery_log_model.dart';
+import 'package:pulsesync_app/widgets/readiness_gauge.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  test('Readiness score increases with better sleep and energy', () {
+    final highScore = RecoveryLogModel.computeReadinessScore(
+      sleepHours: 8,
+      waterGlasses: 8,
+      energyLevel: 5,
+      sorenessLevel: 1,
+    );
+    final lowScore = RecoveryLogModel.computeReadinessScore(
+      sleepHours: 4,
+      waterGlasses: 2,
+      energyLevel: 2,
+      sorenessLevel: 5,
+    );
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    expect(highScore, 100);
+    expect(lowScore, lessThan(45));
+  });
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+  testWidgets('ReadinessGauge displays score and recommendation', (tester) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: Scaffold(
+          body: ReadinessGauge(
+            score: 85,
+            recommendation: 'Push Hard (High Intensity)',
+          ),
+        ),
+      ),
+    );
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    await tester.pumpAndSettle();
+    expect(find.text('85%'), findsOneWidget);
+    expect(find.text('Push Hard (High Intensity)'), findsOneWidget);
   });
 }

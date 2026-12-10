@@ -57,7 +57,7 @@ class SyncProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Push all queued offline changes first and then pull fresh data from server
+  /// Send all queued offline changes first and then take fresh data from server
   Future<String> syncAll({
     required String? token,
     required WorkoutProvider workoutProvider,
@@ -98,7 +98,7 @@ class SyncProvider extends ChangeNotifier {
 
       _lastSyncedAt = DateTime.now();
       _lastSyncMessage = syncedCount > 0
-          ? 'Synced $syncedCount offline change(s) successfully!'
+          ? 'Synced $syncedCount offline change(s) successfully.'
           : 'Everything is up to date.';
     } on ApiException catch (e) {
       _lastSyncMessage = e.isNetworkError

@@ -25,7 +25,7 @@ class WeeklyActivityChart extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
-                  '7-Day Active Minutes',
+                  '7 Day Active Minutes',
                   style: TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w700,

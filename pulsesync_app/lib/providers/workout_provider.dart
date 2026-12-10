@@ -160,7 +160,7 @@ class WorkoutProvider extends ChangeNotifier {
         await _localDbService.upsertWorkout(created);
         _workouts = await _localDbService.getWorkouts();
         notifyListeners();
-        return 'Workout saved and synced!';
+        return 'Workout saved and synced.';
       } on ApiException catch (e) {
         if (!e.isNetworkError) rethrow;
       }
@@ -213,7 +213,7 @@ class WorkoutProvider extends ChangeNotifier {
         await _localDbService.upsertWorkout(saved);
         _workouts = await _localDbService.getWorkouts();
         notifyListeners();
-        return 'Workout updated and synced!';
+        return 'Workout updated and synced.';
       } on ApiException catch (e) {
         if (!e.isNetworkError) rethrow;
       }

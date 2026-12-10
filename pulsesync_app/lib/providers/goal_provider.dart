@@ -80,7 +80,7 @@ class GoalProvider extends ChangeNotifier {
         await _localDbService.upsertGoal(created);
         _goals = await _localDbService.getGoals();
         notifyListeners();
-        return 'Goal created & synced!';
+        return 'Goal created & synced';
       } on ApiException catch (e) {
         if (!e.isNetworkError) rethrow;
       }
@@ -128,7 +128,7 @@ class GoalProvider extends ChangeNotifier {
         await _localDbService.upsertGoal(saved);
         _goals = await _localDbService.getGoals();
         notifyListeners();
-        return 'Goal updated & synced!';
+        return 'Goal updated & synced';
       } on ApiException catch (e) {
         if (!e.isNetworkError) rethrow;
       }

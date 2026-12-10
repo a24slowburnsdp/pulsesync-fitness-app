@@ -5,6 +5,7 @@ const exerciseSchema = new mongoose.Schema(
     name: { type: String, required: true },
     sets: { type: Number, default: 3 },
     reps: { type: Number, default: 10 },
+    isCompleted: { type: Boolean, default: false },
   },
   { _id: false }
 );

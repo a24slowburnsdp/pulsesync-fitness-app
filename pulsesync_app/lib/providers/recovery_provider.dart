@@ -128,7 +128,7 @@ class RecoveryProvider extends ChangeNotifier {
         await _localDbService.upsertRecoveryLog(created);
         _logs = await _localDbService.getRecoveryLogs();
         notifyListeners();
-        return 'Recovery check-in saved & synced!';
+        return 'Recovery check-in saved & synced.';
       } on ApiException catch (e) {
         if (!e.isNetworkError) rethrow;
       }
@@ -176,7 +176,7 @@ class RecoveryProvider extends ChangeNotifier {
         await _localDbService.upsertRecoveryLog(saved);
         _logs = await _localDbService.getRecoveryLogs();
         notifyListeners();
-        return 'Recovery check-in updated & synced!';
+        return 'Recovery check-in updated & synced.';
       } on ApiException catch (e) {
         if (!e.isNetworkError) rethrow;
       }
