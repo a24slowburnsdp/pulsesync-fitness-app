@@ -23,22 +23,20 @@ class _RecoveryScreenState extends State<RecoveryScreen> {
   int _energyLevel = 3;
   int _sorenessLevel = 2;
   final _notesController = TextEditingController();
-  bool _loadedToday = false;
+  DateTime? _lastSyncedLogUpdatedAt;
   bool _isSaving = false;
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    if (!_loadedToday) {
-      final today = context.read<RecoveryProvider>().todayLog;
-      if (today != null) {
-        _sleepHours = today.sleepHours;
-        _waterGlasses = today.waterGlasses;
-        _energyLevel = today.energyLevel;
-        _sorenessLevel = today.sorenessLevel;
-        _notesController.text = today.notes;
-      }
-      _loadedToday = true;
+    final today = context.watch<RecoveryProvider>().todayLog;
+    if (today != null && _lastSyncedLogUpdatedAt != today.updatedAt) {
+      _sleepHours = today.sleepHours;
+      _waterGlasses = today.waterGlasses;
+      _energyLevel = today.energyLevel;
+      _sorenessLevel = today.sorenessLevel;
+      _notesController.text = today.notes;
+      _lastSyncedLogUpdatedAt = today.updatedAt;
     }
   }
 
